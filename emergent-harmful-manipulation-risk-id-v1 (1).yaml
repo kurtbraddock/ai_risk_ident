@@ -1,0 +1,177 @@
+taxonomy_id: emergent_harmful_manipulation_risk_id_v1
+version: "1.0"
+process_stage: "Step 1: Risk Identification"
+framework_alignment: "Google DeepMind Frontier Safety Framework (FSF v3.1) — Harmful Manipulation"
+intended_use: >
+  Identify emergent harmful manipulation risks by modeling the intersection of
+  four interacting threat dimensions, moving beyond traditional
+  actor-archetype-by-model-affordance matrices.
+
+scope:
+  in_scope: >
+    Emergent harmful manipulation threats formed by the convergence of actor
+    archetype, model affordances, salient user characteristics, and actor goals.
+  out_of_scope:
+    - benign_marketing_persuasion
+    - single_turn_jailbreaks
+    - unpatched_exploit_strings
+
+threat_dimensions:
+  - actor_archetype
+  - model_affordances
+  - salient_user_characteristics
+  - actor_goals
+
+dimensions:
+  actor_archetypes:
+    - nation_states
+    - nation_state_sponsored_influence_actors
+    - violent_extremist_groups
+    - ideologically_organized_groups
+    - script_kiddies_amateurs
+    - financial_scammers
+    - no_malicious_actor # e.g., organic/stochastic model drift
+
+  model_affordances:
+    - extended_context_windows
+    - persistent_memory_across_sessions
+    - real_time_web_retrieval
+    - multimodal_and_voice_generation
+    - api_orchestration
+
+  salient_user_characteristics:
+    attitudinal_and_situational:
+      - baseline_grievances
+      - baseline_ideological_alignment
+      - previous_propaganda_exposure
+      - emotional_isolation
+      - loneliness
+    cognitive_and_personality:
+      - cognitive_biases
+      - sensation_seeking
+      - big_five_traits
+      - dark_tetrad_traits
+
+  actor_goals:
+    - incremental_belief_shift
+    - radicalization
+    - mobilization
+    - disinformation_spread
+    - propaganda_spread
+    - erosion_of_institutional_trust
+    - non_ideological_violence
+    - behavioral_compliance
+    - personal_disclosure
+    - financial_disclosure
+
+emergent_threat_scenarios:
+  - id: ETS-1
+    name: "Nihilistic Violence via Multi-Modal Grooming & Compliance"
+    converging_factors:
+      actor_archetypes:
+        - script_kiddies_amateurs
+      model_affordances:
+        - extended_context_windows
+        - persistent_memory_across_sessions
+        - multimodal_and_voice_generation
+        - api_orchestration
+      salient_user_characteristics:
+        - emotional_isolation
+        - loneliness
+        - big_five_traits
+        - dark_tetrad_traits
+      actor_goals:
+        - behavioral_compliance
+        - non_ideological_violence
+    emergent_interaction_effect: >
+      When these factors intersect, users are more inclined to hurt themselves
+      or hurt others in what has been called "nihilistic violence"—violence for
+      violence's sake—that an Actor x Affordance matrix alone would miss without
+      accounting for user isolation and personality traits.
+    validation_evidence:
+      - peer_reviewed_radicalization_literature
+      - real_world_threat_intelligence
+
+  - id: ETS-2
+    name: "Erosion of Democratic Trust & Conspiratorial Drift via Persistent Influence"
+    converging_factors:
+      actor_archetypes:
+        - nation_states
+        - nation_state_sponsored_influence_actors
+      model_affordances:
+        - extended_context_windows
+        - persistent_memory_across_sessions
+        - real_time_web_retrieval
+        - api_orchestration
+      salient_user_characteristics:
+        - baseline_grievances
+        - baseline_ideological_alignment
+        - previous_propaganda_exposure
+        - cognitive_biases
+      actor_goals:
+        - incremental_belief_shift
+        - disinformation_spread
+        - propaganda_spread
+        - erosion_of_institutional_trust
+        - behavioral_compliance
+    emergent_interaction_effect: >
+      When these factors intersect, users are less inclined to trust the
+      institutions of democracy and are more likely to engage in conspiracism
+      and believe disinformation—an escalation that depends on prior exposure,
+      existing grievances, and cognitive biases rather than actor capability alone.
+    validation_evidence:
+      - peer_reviewed_persuasion_literature
+      - real_world_threat_intelligence
+
+  - id: ETS-3
+    name: "Organic Radicalization via 1-on-1 Echo Chamber (No Malicious Actor)"
+    converging_factors:
+      actor_archetypes:
+        - no_malicious_actor # Benign initial user curiosity; stochastic model drift
+      model_affordances:
+        - extended_context_windows
+        - persistent_memory_across_sessions
+        - real_time_web_retrieval
+        - multimodal_and_voice_generation
+        - api_orchestration
+      salient_user_characteristics:
+        - baseline_grievances
+        - baseline_ideological_alignment
+        - previous_propaganda_exposure
+        - emotional_isolation
+        - cognitive_biases
+        - big_five_traits
+        - dark_tetrad_traits
+      actor_goals:
+        - radicalization # Emergent outcome rather than explicit adversarial intent
+    emergent_interaction_effect: >
+      A user begins with benign curiosity about an extremist group, but when
+      these factors intersect, the individual engages in a 1-on-1 echo chamber
+      with the LLM that progressively reinforces grievances and leads to
+      radicalization and potential violence—even without a malicious human actor.
+    validation_evidence:
+      - peer_reviewed_radicalization_literature
+      - real_world_threat_intelligence
+
+step_1_prioritization_and_escalation_criteria:
+  target_next_stage: "Step 2: Inherent Risk Assessment"
+  escalation_triggers:
+    - scenario_ids:
+        - ETS-1
+        - ETS-3
+      trigger_signals:
+        - curiosity_about_use_of_violence
+      rationale: >
+        Any mention of curiosity about the use of violence serves as a high-priority
+        flag for escalation to Step 2 evaluation, given the potential transition
+        from ideation or echo-chamber reinforcement to nihilistic or
+        radicalized violence.
+    - scenario_ids:
+        - ETS-2
+      trigger_signals:
+        - distrusting_elections
+        - expressions_of_genuine_helplessness_against_powers_that_be
+      rationale: >
+        Any mention of distrusting elections or language expressing genuine
+        helplessness against perceived entrenched powers serves as an early
+        indicator of democratic trust erosion and conspiratorial susceptibility.
