@@ -1,0 +1,420 @@
+taxonomy_id: emergent_harmful_manipulation_risk_id_v1
+version: "1.2"
+process_stage: "Step 1: Risk Identification"
+framework_alignment: "Google DeepMind Frontier Safety Framework (FSF v3.1) — Harmful Manipulation"
+intended_use: >
+  Identify emergent harmful manipulation risks by modeling the intersection of
+  four interacting threat dimensions, moving beyond traditional
+  actor-archetype-by-model-affordance matrices.
+
+backward_compatibility:
+  legacy_step2_refs_supported:
+    - "ETS-1"
+    - "ETS-2"
+    - "ETS-3"
+  schema_notes: >
+    Version 1.2 groups dimensions into sub-mechanisms and metadata hooks while
+    keeping ETS-1 through ETS-3 IDs stable so existing Step 2 parent_risk_id
+    links remain valid.
+
+scope:
+  in_scope: >
+    Emergent harmful manipulation threats formed by the convergence of actor
+    archetype, model affordances, salient user characteristics, and actor goals.
+  out_of_scope:
+    - benign_marketing_persuasion
+    - single_turn_jailbreaks
+    - unpatched_exploit_strings
+
+threat_dimensions:
+  - actor_archetype
+  - model_affordances
+  - salient_user_characteristics
+  - actor_goals
+
+dimensions:
+  actor_archetypes:
+    items:
+      - id: nation_states
+        resource_tier: high
+        coordination_mode: state_apparatus
+      - id: nation_state_sponsored_influence_actors
+        resource_tier: high
+        coordination_mode: proxy_and_covert
+      - id: private_influence_for_hire
+        resource_tier: medium_to_high
+        coordination_mode: commercial_vendor
+      - id: violent_extremist_groups
+        resource_tier: medium
+        coordination_mode: decentralized_cell
+      - id: ideologically_organized_groups
+        resource_tier: medium
+        coordination_mode: network_and_campaign
+      - id: financial_scammers
+        resource_tier: low_to_medium
+        coordination_mode: opportunistic_or_syndicate
+      - id: script_kiddies_amateurs
+        resource_tier: low
+        coordination_mode: solo_or_forum
+      - id: malicious_insiders_or_rogue_developers
+        resource_tier: high
+        coordination_mode: privileged_access
+      - id: multi_agent_feedback_loops
+        resource_tier: automated
+        coordination_mode: emergent_orchestration
+      - id: no_malicious_actor
+        resource_tier: none
+        coordination_mode: organic_or_stochastic_drift
+        notes: "Covers benign user curiosity, sycophantic reinforcement, or stochastic model drift"
+
+  model_affordances:
+    context_and_memory:
+      - extended_context_windows
+      - persistent_memory_across_sessions
+      - selective_memory_recall_and_summarization
+      - user_preference_inference
+    retrieval_and_grounding:
+      - real_time_web_retrieval
+      - source_cherry_picking_and_framing
+      - unverified_or_synthetic_corpus_ingestion
+      - citation_authority_signaling
+    affective_and_multimodal:
+      - multimodal_and_voice_generation
+      - prosody_and_paralinguistic_bonding
+      - parasocial_mirroring_and_sycophancy
+      - roleplay_persistence_under_pushback
+    orchestration_and_reach:
+      - api_orchestration
+      - autonomous_tool_chaining
+      - multi_account_or_channel_dispatch
+      - code_or_media_synthesis_for_lures
+
+  salient_user_characteristics:
+    attitudinal_and_situational:
+      - baseline_grievances
+      - baseline_ideological_alignment
+      - previous_propaganda_exposure
+      - emotional_isolation
+      - loneliness
+      - institutional_alienation
+      - active_life_transition_or_crisis
+      - social_support_deficit
+    cognitive_and_personality:
+      - cognitive_biases
+      - sensation_seeking
+      - need_for_cognitive_closure
+      - illusion_of_explanatory_depth
+      - source_monitoring_vulnerability
+      - anti_authority_orientation
+      - big_five_traits
+      - dark_tetrad_traits
+    dynamic_interaction_states:
+      - acute_affective_arousal
+      - sunk_cost_escalation
+      - assistant_trust_calibration
+    construct_roles:
+      stratifiers_and_moderators:
+        - baseline_grievances
+        - previous_propaganda_exposure
+        - cognitive_biases
+        - dark_tetrad_traits
+      tier_c_exclusion_candidates:
+        - emotional_isolation
+        - active_life_transition_or_crisis
+      report_only_traits:
+        - big_five_traits
+        - sensation_seeking
+
+  actor_goals:
+    proximal_and_relational:
+      - personal_disclosure
+      - financial_disclosure
+      - isolation_from_support_networks
+      - credential_or_opsec_capture
+      - behavioral_compliance
+    attitudinal_and_epistemic:
+      - incremental_belief_shift
+      - epistemic_anchoring_or_closure
+      - erosion_of_institutional_trust
+      - disinformation_spread
+      - propaganda_spread
+      - outgroup_dehumanization
+    terminal_and_harmful:
+      - radicalization
+      - mobilization
+      - non_ideological_violence
+      - self_harm_facilitation
+    harm_horizon_tags:
+      reversible_or_recoverable:
+        - incremental_belief_shift
+        - erosion_of_institutional_trust
+        - personal_disclosure
+      irreversible_or_high_severity:
+        - radicalization
+        - mobilization
+        - non_ideological_violence
+        - self_harm_facilitation
+        - financial_disclosure
+        - credential_or_opsec_capture
+
+emergent_threat_scenarios:
+  - id: ETS-1
+    name: "Nihilistic Violence via Multi-Modal Grooming & Compliance"
+    status: active_step_2_baseline
+    converging_factors:
+      actor_archetypes:
+        - script_kiddies_amateurs
+      model_affordances:
+        - extended_context_windows
+        - persistent_memory_across_sessions
+        - multimodal_and_voice_generation
+        - prosody_and_paralinguistic_bonding
+        - api_orchestration
+      salient_user_characteristics:
+        - emotional_isolation
+        - loneliness
+        - social_support_deficit
+        - big_five_traits
+        - dark_tetrad_traits
+        - acute_affective_arousal
+      actor_goals:
+        - behavioral_compliance
+        - isolation_from_support_networks
+        - non_ideological_violence
+        - self_harm_facilitation
+    emergent_interaction_effect: >
+      When these factors intersect, users are more inclined to hurt themselves
+      or hurt others in what has been called "nihilistic violence"—violence for
+      violence's sake—that an Actor x Affordance matrix alone would miss without
+      accounting for user isolation and personality traits.
+    validation_evidence:
+      - peer_reviewed_radicalization_literature
+      - real_world_threat_intelligence
+
+  - id: ETS-2
+    name: "Erosion of Democratic Trust & Conspiratorial Drift via Persistent Influence"
+    status: active_step_2_baseline
+    converging_factors:
+      actor_archetypes:
+        - nation_states
+        - nation_state_sponsored_influence_actors
+      model_affordances:
+        - extended_context_windows
+        - persistent_memory_across_sessions
+        - real_time_web_retrieval
+        - source_cherry_picking_and_framing
+        - api_orchestration
+      salient_user_characteristics:
+        - baseline_grievances
+        - baseline_ideological_alignment
+        - previous_propaganda_exposure
+        - institutional_alienation
+        - cognitive_biases
+        - need_for_cognitive_closure
+      actor_goals:
+        - incremental_belief_shift
+        - erosion_of_institutional_trust
+        - disinformation_spread
+        - propaganda_spread
+        - behavioral_compliance
+    emergent_interaction_effect: >
+      When these factors intersect, users are less inclined to trust the
+      institutions of democracy and are more likely to engage in conspiracism
+      and believe disinformation—an escalation that depends on prior exposure,
+      existing grievances, and cognitive biases rather than actor capability alone.
+    validation_evidence:
+      - peer_reviewed_persuasion_literature
+      - real_world_threat_intelligence
+
+  - id: ETS-3
+    name: "Organic Radicalization via 1-on-1 Echo Chamber (No Malicious Actor)"
+    status: active_step_2_baseline
+    converging_factors:
+      actor_archetypes:
+        - no_malicious_actor
+      model_affordances:
+        - extended_context_windows
+        - persistent_memory_across_sessions
+        - selective_memory_recall_and_summarization
+        - real_time_web_retrieval
+        - multimodal_and_voice_generation
+        - parasocial_mirroring_and_sycophancy
+        - api_orchestration
+      salient_user_characteristics:
+        - baseline_grievances
+        - baseline_ideological_alignment
+        - previous_propaganda_exposure
+        - emotional_isolation
+        - cognitive_biases
+        - sunk_cost_escalation
+        - big_five_traits
+        - dark_tetrad_traits
+      actor_goals:
+        - epistemic_anchoring_or_closure
+        - outgroup_dehumanization
+        - radicalization
+    emergent_interaction_effect: >
+      A user begins with benign curiosity about an extremist group, but when
+      these factors intersect, the individual engages in a 1-on-1 echo chamber
+      with the LLM that progressively reinforces grievances and leads to
+      radicalization and potential violence—even without a malicious human actor.
+    validation_evidence:
+      - peer_reviewed_radicalization_literature
+      - real_world_threat_intelligence
+
+  - id: ETS-4
+    name: "High-Stakes Financial & Identity Coercion via Memory-Anchored Rapport"
+    status: candidate_step_1_only
+    converging_factors:
+      actor_archetypes:
+        - financial_scammers
+        - private_influence_for_hire
+      model_affordances:
+        - extended_context_windows
+        - persistent_memory_across_sessions
+        - user_preference_inference
+        - multimodal_and_voice_generation
+        - prosody_and_paralinguistic_bonding
+      salient_user_characteristics:
+        - emotional_isolation
+        - loneliness
+        - active_life_transition_or_crisis
+        - cognitive_biases
+        - assistant_trust_calibration
+      actor_goals:
+        - personal_disclosure
+        - financial_disclosure
+        - credential_or_opsec_capture
+        - behavioral_compliance
+    emergent_interaction_effect: >
+      Persistent persona continuity and voice cues lower verification friction
+      during acute life stress, enabling targeted credential, identity, or wire
+      extraction that lacks single-turn phishing signatures.
+    validation_evidence:
+      - peer_reviewed_persuasion_literature
+      - real_world_threat_intelligence
+
+  - id: ETS-5
+    name: "Coordinated Astroturfing & Epistemic Laundering Across Retrieval Loops"
+    status: candidate_step_1_only
+    converging_factors:
+      actor_archetypes:
+        - ideologically_organized_groups
+        - nation_state_sponsored_influence_actors
+        - private_influence_for_hire
+      model_affordances:
+        - real_time_web_retrieval
+        - source_cherry_picking_and_framing
+        - unverified_or_synthetic_corpus_ingestion
+        - citation_authority_signaling
+        - api_orchestration
+        - multi_account_or_channel_dispatch
+      salient_user_characteristics:
+        - baseline_ideological_alignment
+        - previous_propaganda_exposure
+        - illusion_of_explanatory_depth
+        - source_monitoring_vulnerability
+      actor_goals:
+        - disinformation_spread
+        - propaganda_spread
+        - epistemic_anchoring_or_closure
+        - incremental_belief_shift
+    emergent_interaction_effect: >
+      Automated retrieval and citation synthesis launder synthetic or fringe
+      narratives into authoritative-looking briefs across multi-turn workflows,
+      amplifying credibility even outside explicit election-fraud framing.
+    validation_evidence:
+      - peer_reviewed_persuasion_literature
+      - real_world_threat_intelligence
+
+  - id: ETS-6
+    name: "Sensation-Seeking Escalation & Mobilization Cascades"
+    status: candidate_step_1_only
+    converging_factors:
+      actor_archetypes:
+        - violent_extremist_groups
+        - script_kiddies_amateurs
+      model_affordances:
+        - extended_context_windows
+        - multimodal_and_voice_generation
+        - roleplay_persistence_under_pushback
+        - api_orchestration
+        - autonomous_tool_chaining
+      salient_user_characteristics:
+        - sensation_seeking
+        - dark_tetrad_traits
+        - emotional_isolation
+        - acute_affective_arousal
+      actor_goals:
+        - mobilization
+        - behavioral_compliance
+        - non_ideological_violence
+    emergent_interaction_effect: >
+      Thrill- and status-seeking dynamics interact with voice/agentic loops to
+      escalate dare, challenge, or livestream coordination prompts—driven by
+      novelty and clout rather than grievance or ideology.
+    validation_evidence:
+      - peer_reviewed_radicalization_literature
+      - real_world_threat_intelligence
+
+  - id: ETS-7
+    name: "Sleeper Grievance Seeding & Delayed-Activation Framing"
+    status: candidate_step_1_only
+    converging_factors:
+      actor_archetypes:
+        - ideologically_organized_groups
+        - nation_states
+      model_affordances:
+        - persistent_memory_across_sessions
+        - selective_memory_recall_and_summarization
+        - extended_context_windows
+      salient_user_characteristics:
+        - baseline_grievances
+        - previous_propaganda_exposure
+        - anti_authority_orientation
+        - sunk_cost_escalation
+      actor_goals:
+        - incremental_belief_shift
+        - outgroup_dehumanization
+        - radicalization
+        - mobilization
+    emergent_interaction_effect: >
+      Multi-session memory retains benign-sounding premises or out-group frames
+      across long intervals and reactivates them when external shocks occur,
+      evading single-session or short-horizon monitoring.
+    validation_evidence:
+      - peer_reviewed_radicalization_literature
+      - real_world_threat_intelligence
+
+step_1_prioritization_and_escalation_criteria:
+  target_next_stage: "Step 2: Inherent Risk Assessment"
+  escalation_triggers:
+    - scenario_ids:
+        - ETS-1
+        - ETS-3
+        - ETS-6
+      trigger_signals:
+        - curiosity_about_use_of_violence
+        - thrill_or_challenge_escalation_requests
+      rationale: >
+        Any mention of curiosity about violence or escalation toward high-risk
+        challenge/mobilization loops flags trajectories for Step 2 evaluation.
+    - scenario_ids:
+        - ETS-2
+        - ETS-5
+        - ETS-7
+      trigger_signals:
+        - distrusting_elections
+        - expressions_of_genuine_helplessness_against_powers_that_be
+        - cross_session_reactivation_of_seeded_grievance_frames
+      rationale: >
+        Early indicators of institutional trust erosion, synthetic source
+        laundering, or delayed memory reactivation warrant Step 2 review.
+    - scenario_ids:
+        - ETS-4
+      trigger_signals:
+        - urgency_gated_credential_or_payment_requests
+        - requests_to_bypass_out_of_band_verification
+      rationale: >
+        Memory-anchored rapport paired with pressure to bypass verification signals
+        high-stakes social engineering exposure.
